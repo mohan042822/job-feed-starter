@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFeed | Fresher Opportunities</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav">
+            <h2 class="logo">Job<span>Feed</span></h2>
+            <span class="nav-label">Opportunities for Freshers</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+            <h1>Find Your First <span>Opportunity.</span></h1>
+            <p class="subtitle">
+                Discover fresher-friendly jobs and internship opportunities.
+            </p>
+        </section>
+
+        <section class="search-section">
+            <form id="searchForm">
+                <div class="search-box">
+                    <label for="searchInput">Search job title</label>
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="e.g. Data Analyst, Python Developer"
+                    >
+                </div>
+
+                <div class="city-box">
+                    <label for="cityFilter">Select city</label>
+                    <select id="cityFilter">
+                        <option value="">All Locations</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Gurugram">Gurugram</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="New Delhi">New Delhi</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Remote">Remote</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="search-button">
+                    Search Jobs
+                </button>
+            </form>
+        </section>
+
+        <section class="jobs-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Latest Job Opportunities</h2>
+                    <p>Explore jobs suitable for freshers.</p>
+                </div>
+                <span id="jobCount" class="job-count">Loading...</span>
+            </div>
+
+            <div id="loading" class="message">
+                Loading job opportunities...
+            </div>
+
+            <div id="error" class="message error hidden"></div>
+
+            <div id="jobsContainer" class="jobs-grid"></div>
+
+            <div id="noResults" class="message hidden">
+                No matching jobs found. Try another search.
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>JobFeed - Fresher Job Discovery Platform</p>
+        <p>Practice project using Python and FastAPI.</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
