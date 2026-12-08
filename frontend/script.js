@@ -143,34 +143,54 @@ function getFresherJobs(jobs) {
 }
 
 // Load jobs from FastAPI
+
+// Load jobs from static JSON first, with FastAPI fallback
 async function loadJobs() {
     try {
         loading.classList.remove("hidden");
         errorMessage.classList.add("hidden");
 
-        const response = await fetch("/jobs");
+        let jobs;
 
-        if (!response.ok) {
-            throw new Error(`Server returned ${response.status}`);
-        }
+        try {
+            // Netlify and other static hosting
+            const staticResponse = await fetch("./jobs.json");
 
-        const jobs = await response.json();
+            if (!staticResponse.ok) {
+                throw new Error("Static jobs file unavailable");
+            }
 
-        if (!Array.isArray(jobs)) {
-            throw new Error("Invalid jobs response");
+            jobs = await staticResponse.json();
+
+            if (!Array.isArray(jobs)) {
+                throw new Error("Invalid static jobs response");
+            }
+
+        } catch (staticError) {
+            // Fallback for the existing FastAPI backend
+            const apiResponse = await fetch("/jobs");
+
+            if (!apiResponse.ok) {
+                throw new Error(`Server returned ${apiResponse.status}`);
+            }
+
+            jobs = await apiResponse.json();
+
+            if (!Array.isArray(jobs)) {
+                throw new Error("Invalid API jobs response");
+            }
         }
 
         allJobs = getFresherJobs(jobs);
 
         loading.classList.add("hidden");
-
         applyFilters();
 
     } catch (error) {
         loading.classList.add("hidden");
 
         errorMessage.textContent =
-            "Unable to load jobs. Please check whether the server is running.";
+            "Unable to load jobs. Please check the jobs data file or server.";
 
         errorMessage.classList.remove("hidden");
 
